@@ -1,0 +1,16 @@
+-- Day 18: Transactions and locking
+USE mysql20;
+
+DROP TABLE IF EXISTS bank;
+CREATE TABLE bank (id INT PRIMARY KEY, balance INT) ENGINE=InnoDB;
+INSERT INTO bank VALUES (1,5000), (2,3000);
+START TRANSACTION;
+UPDATE bank SET balance = balance - 1000 WHERE id = 1;
+UPDATE bank SET balance = balance + 1000 WHERE id = 2;
+COMMIT;
+START TRANSACTION;
+SAVEPOINT s1;
+DELETE FROM bank WHERE id = 2;
+ROLLBACK TO s1;
+COMMIT;
+SELECT * FROM bank;
