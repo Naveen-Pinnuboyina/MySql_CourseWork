@@ -1,0 +1,11 @@
+-- Day 01: Introduction and databases
+USE mysql20;
+
+SELECT VERSION();
+SHOW DATABASES;
+CREATE DATABASE IF NOT EXISTS day01_db;
+USE day01_db;
+SELECT DATABASE();
+DROP DATABASE day01_db;
+USE mysql20;
+SHOW TABLES;
